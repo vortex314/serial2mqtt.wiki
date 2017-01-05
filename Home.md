@@ -17,10 +17,12 @@ The CBOR message is composed of KeyValue pairs. The keys are 16 bit unsigned int
 Reserved fields : "dst","src","request","reply","event","error"
 
 So a message send to this program serial2mqtt could look like : 
-
+```C++
     H("dst"),H("mqtt"),H("request"),H("publish"),H("src"),H("Router"),H("topic"),"topic/property1",H("message"),"value1"
-
+```
 The JSON equivalent looks like : 
+
     { "dst":"mqtt","src":"Router","request":"publish","topic":"topic/property1","message":"value1" }
 
 the serial2mqtt uses default values if no extra fields are provided.
+
