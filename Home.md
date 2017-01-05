@@ -4,11 +4,11 @@ This serial connection can be delivered by Bluetooth (/dev/rfcomm0 ), USB ( /dev
 
 ## String hashing
 The protocol is optimized for small microcontroller usage and uses integer field denominators. To ease programming and make the format easy extendible, the programmer uses string form presentation. Thanks to C++11 standard these are converted at compile time to uint16_t. The hashing is based on FNV which delivers a good spread and little conflicts on the hashes generated.
-
+```C++
     constexpr uint16_t H(const char* s){...};
     case H("request") : {
     }
-
+```
 Also enum fields can be handled in this way. Example KV pair : {H("parity"),H("even")}
 
 ## Line format
